@@ -1,0 +1,170 @@
+# ============================================
+# Backend - Django REST Framework .gitignore
+# ============================================
+
+# ============================================
+# Python
+# ============================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.pyc
+*.pyo
+*.pyd
+
+# ============================================
+# Virtual Environment
+# ============================================
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+
+# ============================================
+# Django
+# ============================================
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+/media
+/staticfiles
+/static
+*.pot
+*.po
+*.mo
+
+# Django migrations (opsiyonel - eğer migration'ları commit etmek istiyorsanız bu satırı silin)
+# migrations/
+
+# ============================================
+# Django REST Framework
+# ============================================
+*.log
+*.log.*
+
+# ============================================
+# Environment Variables
+# ============================================
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.test
+
+# ============================================
+# Database
+# ============================================
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# ============================================
+# Build / Distribution
+# ============================================
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ============================================
+# Testing & Coverage
+# ============================================
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+.pytest_cache/
+test-results/
+.coverage_html/
+
+# ============================================
+# Jupyter Notebook
+# ============================================
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ============================================
+# Type Checkers
+# ============================================
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# Pytype
+.pytype/
+
+# ============================================
+# pyenv
+# ============================================
+# Not: .python-version COMMIT EDİLMELİ (tüm geliştiricilerin aynı Python versiyonunu kullanması için)
+# .python-version
+
+# ============================================
+# Backup Files (Projeye özel)
+# ============================================
+*.backup
+*.bak
+*.old
+models_inspected.py.backup
+
+# ============================================
+# Secrets and Sensitive Data
+# ============================================
+secrets.json
+config.json
+*.pem
+*.key
+*.crt
+*.cert
+credentials.json
+service-account.json
+
+# ============================================
+# Celery (eğer kullanılıyorsa)
+# ============================================
+celerybeat-schedule
+celerybeat.pid
+
+# ============================================
+# Django Debug Toolbar (eğer kullanılıyorsa)
+# ============================================
+debug.log
+
+# ============================================
+# Local Development
+# ============================================
+local_settings.py
+local_config.py
+settings_local.py
+

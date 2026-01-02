@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecoMind - Film & Dizi Tavsiye Platformu</title>
+    <link rel="icon" type="image/png" href="assets/images/logo-transparan-home.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+        <div class="navbar-brand">
+            <img src="assets/images/logo-transparan-home.png" alt="RecoMind Logo" class="logo-image">
+            <h1 class="logo">Reco<span class="logo-mind">Mind</span></h1>
+        </div>
+        
+        <ul class="navbar-menu" id="navbarMenu">
+
+                <!-- Herkese görünen -->
+                <li><a href="#/" class="nav-link">Ana Sayfa</a></li>
+                <li><a href="#/movies" class="nav-link">Filmler</a></li>
+                <li><a href="#/tv" class="nav-link">Diziler</a></li>
+                <li><a href="#/books" class="nav-link">Kitaplar</a></li>
+            
+                <!-- 🔹 Giriş Yapılmamışken görünen -->
+                <li class="nav-auth"><a href="#/auth" class="nav-link" onclick="openLogin('login'); return false;">Giriş Yap</a></li>
+                <li class="nav-auth"><a href="#/auth" class="nav-link" onclick="openRegister('register'); return false;">Kayıt Ol</a></li>
+            
+                <!-- 🔹 Giriş Yapıldıktan sonra görünen -->
+                <li class="nav-user"><a href="#/recommendations" class="nav-link">Sizin İçin</a></li>
+                <li class="nav-user"><a href="#/favorites" class="nav-link">Favorilerim</a></li>
+                <li class="nav-user"><a href="#/profile" class="nav-link">Profilim</a></li>
+                <li class="nav-user"><a href="#" onclick="logout()" class="nav-link logout-btn">Çıkış Yap</a></li>
+            
+            </ul>
+            
+        <!-- Arama Kutusu -->
+        <div class="navbar-search">
+            <div class="search-wrapper">
+                <div class="content-type-toggle">
+                    <button 
+                        type="button" 
+                        class="content-type-btn active" 
+                        data-type="all"
+                        title="Tümü"
+                    >
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                        </svg>
+                    </button>
+                    <button 
+                        type="button" 
+                        class="content-type-btn" 
+                        data-type="movie"
+                        title="Film"
+                    >
+                        🎬
+                    </button>
+                    <button 
+                        type="button" 
+                        class="content-type-btn" 
+                        data-type="tv"
+                        title="Dizi"
+                    >
+                        📺
+                    </button>
+                    <button 
+                        type="button" 
+                        class="content-type-btn" 
+                        data-type="book"
+                        title="Kitap"
+                    >
+                        📚
+                    </button>
+                </div>
+                <input 
+                    type="text" 
+                    id="navbarSearchInput" 
+                    class="navbar-search-input" 
+                    placeholder="Film, dizi veya kitap ara..."
+                    autocomplete="off"
+                >
+                <button type="button" id="navbarSearchButton" class="navbar-search-button">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="navbarSearchResults" class="navbar-search-results"></div>
+        </div>
+            
+            <div class="navbar-toggle" id="navbarToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Auth Pages -->
+        <div id="authPage" class="page">
+            <div class="auth-container">
+                <div class="auth-box">
+                    <div class="auth-header">
+                        <div class="auth-logo">
+                            <img src="assets/images/logo-transparan-home.png" alt="RecoMind Logo" class="auth-logo-image">
+                        </div>
+                        <h2 id="authTitle">Giriş Yap</h2>
+                        <p id="authSubtitle" class="auth-subtitle">RecoMind'a hoş geldiniz</p>
+                    </div>
+                    
+                    <form id="authForm">
+                        <div id="registerFields" style="display:none;" class="register-fields">
+                            <div class="form-group-auth">
+                                <label for="username">Kullanıcı Adı</label>
+                                <input type="text" id="username" placeholder="Kullanıcı adınızı girin" disabled>
+                            </div>
+                            <div class="form-row-auth">
+                                <div class="form-group-auth">
+                                    <label for="firstName">Ad</label>
+                                    <input type="text" id="firstName" placeholder="Adınız" disabled>
+                                </div>
+                                <div class="form-group-auth">
+                                    <label for="lastName">Soyad</label>
+                                    <input type="text" id="lastName" placeholder="Soyadınız" disabled>
+                                </div>
+                            </div>
+                            <div class="form-row-auth">
+                                <div class="form-group-auth">
+                                    <label for="phone">Telefon <span class="optional">(Opsiyonel)</span></label>
+                                    <input type="tel" id="phone" placeholder="Telefon numaranız" maxlength="11">
+                                </div>
+                                <div class="form-group-auth">
+                                    <label for="birthDate">Doğum Tarihi</label>
+                                    <input type="date" id="birthDate">
+                                </div>
+                            </div>
+                            <div class="form-row-auth">
+                                <div class="form-group-auth">
+                                    <label for="gender">Cinsiyet</label>
+                                    <select id="gender">
+                                        <option value="">Cinsiyet Seçin</option>
+                                        <option value="M">Erkek</option>
+                                        <option value="F">Kadın</option>
+                                        <option value="O">Diğer</option>
+                                    </select>
+                                </div>
+                                <div class="form-group-auth">
+                                    <label for="country">Ülke <span class="optional">(Opsiyonel)</span></label>
+                                    <select id="country">
+                                        <option value="">Ülke Seçin (Opsiyonel)</option>
+                                        <option value="Türkiye">Türkiye</option>
+                                        <option value="ABD">ABD</option>
+                                        <option value="Almanya">Almanya</option>
+                                        <option value="Fransa">Fransa</option>
+                                        <option value="İngiltere">İngiltere</option>
+                                        <option value="İtalya">İtalya</option>
+                                        <option value="İspanya">İspanya</option>
+                                        <option value="Hollanda">Hollanda</option>
+                                        <option value="Belçika">Belçika</option>
+                                        <option value="İsviçre">İsviçre</option>
+                                        <option value="Avusturya">Avusturya</option>
+                                        <option value="İsveç">İsveç</option>
+                                        <option value="Norveç">Norveç</option>
+                                        <option value="Danimarka">Danimarka</option>
+                                        <option value="Finlandiya">Finlandiya</option>
+                                        <option value="Polonya">Polonya</option>
+                                        <option value="Yunanistan">Yunanistan</option>
+                                        <option value="Portekiz">Portekiz</option>
+                                        <option value="Rusya">Rusya</option>
+                                        <option value="Japonya">Japonya</option>
+                                        <option value="Güney Kore">Güney Kore</option>
+                                        <option value="Çin">Çin</option>
+                                        <option value="Hindistan">Hindistan</option>
+                                        <option value="Brezilya">Brezilya</option>
+                                        <option value="Arjantin">Arjantin</option>
+                                        <option value="Meksika">Meksika</option>
+                                        <option value="Kanada">Kanada</option>
+                                        <option value="Avustralya">Avustralya</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group-auth">
+                            <label for="email">E-posta</label>
+                            <input type="email" id="email" placeholder="ornek@email.com" required>
+                        </div>
+                        
+                        <div class="form-group-auth">
+                            <label for="password">Şifre</label>
+                            <input type="password" id="password" placeholder="Şifrenizi girin" required>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary btn-auth-submit">
+                            <span id="authButtonText">Giriş Yap</span>
+                        </button>
+                    </form>
+                    
+                    <div class="auth-footer">
+                        <p class="auth-toggle">
+                            <span id="authToggleText">Hesabın yok mu?</span>
+                            <a href="#" onclick="toggleAuth()" class="auth-link">
+                                <span id="authToggleLink">Kayıt Ol</span>
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Home Page -->
+        <div id="homePage" class="page" style="display:none;">
+            <div class="home-hero" id="homeHero">
+                <!-- JavaScript ile dinamik olarak doldurulacak -->
+            </div>
+            
+            <div class="home-categories-grid">
+                <div class="home-category-column" id="moviesColumn">
+                    <div class="category-mosaic-bg" id="moviesMosaic"></div>
+                    <div class="category-overlay">
+                        <h2 class="category-title">Filmler</h2>
+                        <p class="category-subtitle">Binlerce film keşfet</p>
+                    </div>
+                    <a href="#/movies" class="category-link"></a>
+                </div>
+                
+                <div class="home-category-column" id="tvColumn">
+                    <div class="category-mosaic-bg" id="tvMosaic"></div>
+                    <div class="category-overlay">
+                        <h2 class="category-title">Diziler</h2>
+                        <p class="category-subtitle">En popüler diziler</p>
+                    </div>
+                    <a href="#/tv" class="category-link"></a>
+                </div>
+                
+                <div class="home-category-column" id="booksColumn">
+                    <div class="category-mosaic-bg" id="booksMosaic"></div>
+                    <div class="category-overlay">
+                        <h2 class="category-title">Kitaplar</h2>
+                        <p class="category-subtitle">Okumaya değer kitaplar</p>
+                    </div>
+                    <a href="#/books" class="category-link"></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Movies Page -->
+        <div id="moviesPage" class="page" style="display:none;">
+            <h2>Filmler</h2>
+            <div class="filter-container">
+                <select id="genreFilter" onchange="filterByGenre('movie')">
+                    <option value="">Tüm Türler</option>
+                    <!-- Genre'ler JavaScript ile dinamik olarak doldurulacak -->
+                </select>
+            </div>
+            <div id="moviesList" class="content-grid"></div>
+            <div id="moviesPagination" class="pagination-container"></div>
+        </div>
+
+        <!-- TV Page -->
+        <div id="tvPage" class="page" style="display:none;">
+            <h2>Diziler</h2>
+            <div class="filter-container">
+                <select id="tvGenreFilter" onchange="filterByGenre('tv')">
+                    <option value="">Tüm Türler</option>
+                    <!-- Genre'ler JavaScript ile dinamik olarak doldurulacak -->
+                </select>
+            </div>
+            <div id="tvList" class="content-grid"></div>
+            <div id="tvPagination" class="pagination-container"></div>
+        </div>
+
+        <!-- Books Page -->
+        <div id="booksPage" class="page" style="display:none;">
+            <h2>Kitaplar</h2>
+            <div class="filter-container">
+                <select id="categoryFilter" onchange="filterByCategory('book')">
+                    <option value="">Tüm Kategoriler</option>
+                    <!-- Kategoriler JavaScript ile dinamik olarak doldurulacak -->
+                </select>
+            </div>
+            <div id="booksList" class="content-grid"></div>
+            <div id="booksPagination" class="pagination-container"></div>
+        </div>
+
+        <!-- Search Results Page -->
+        <div id="searchResultsPage" class="page" style="display:none;">
+            <h2 id="searchResultsTitle">Arama Sonuçları</h2>
+            <div id="searchResultsList" class="content-grid"></div>
+        </div>
+
+        <!-- Favorites Page -->
+        <div id="favoritesPage" class="page" style="display:none;">
+            <h2>Favorilerim</h2>
+            
+            <!-- Favori Kategori Butonları -->
+            <div class="favorites-tabs">
+                <button class="favorites-tab-btn active" data-tab="movies" onclick="showFavoritesTab('movies')">
+                    🎬 Filmler
+                </button>
+                <button class="favorites-tab-btn" data-tab="tv" onclick="showFavoritesTab('tv')">
+                    📺 Diziler
+                </button>
+                <button class="favorites-tab-btn" data-tab="books" onclick="showFavoritesTab('books')">
+                    📚 Kitaplar
+                </button>
+            </div>
+            
+            <!-- Favori Filmler Bölümü -->
+            <div id="favoritesMoviesSection" class="favorites-section active">
+                <div id="favoritesMoviesList" class="content-grid"></div>
+                <p id="noFavoriteMovies" class="no-data" style="display:none;">
+                    Henüz favori filminiz yok. Favorilere eklemek için bir film seçin!
+                </p>
+            </div>
+            
+            <!-- Favori Diziler Bölümü -->
+            <div id="favoritesTVSection" class="favorites-section">
+                <div id="favoritesTVList" class="content-grid"></div>
+                <p id="noFavoriteTV" class="no-data" style="display:none;">
+                    Henüz favori diziniz yok. Favorilere eklemek için bir dizi seçin!
+                </p>
+            </div>
+            
+            <!-- Favori Kitaplar Bölümü -->
+            <div id="favoritesBooksSection" class="favorites-section">
+                <div id="favoritesBooksList" class="content-grid"></div>
+                <p id="noFavoriteBooks" class="no-data" style="display:none;">
+                    Henüz favori kitabınız yok. Favorilere eklemek için bir kitap seçin!
+                </p>
+            </div>
+            
+            <!-- Genel boş durum mesajı -->
+            <p id="noFavorites" class="no-data">Henüz favoriniz yok. Favorilere eklemek için bir film, dizi veya kitap seçin!</p>
+        </div>
+
+        <!-- Recommendations Page -->
+        <div id="recommendationsPage" class="page" style="display:none;">
+            <h2>Sizin İçin Önerilenler</h2>
+            
+            <!-- Öneri Kategori Butonları -->
+            <div class="favorites-tabs">
+                <button class="favorites-tab-btn active" data-tab="movies" onclick="showRecommendationsTab('movies')">
+                    🎬 Filmler
+                </button>
+                <button class="favorites-tab-btn" data-tab="tv" onclick="showRecommendationsTab('tv')">
+                    📺 Diziler
+                </button>
+                <button class="favorites-tab-btn" data-tab="books" onclick="showRecommendationsTab('books')">
+                    📚 Kitaplar
+                </button>
+            </div>
+            
+            <!-- Önerilen Filmler Bölümü -->
+            <div id="recommendationsMoviesSection" class="favorites-section active">
+                <div id="recommendationsMoviesList" class="content-grid"></div>
+                <p id="noRecommendationsMovies" class="no-data" style="display:none;">
+                    Henüz size özel film önerisi bulunmuyor.
+                </p>
+            </div>
+            
+            <!-- Önerilen Diziler Bölümü -->
+            <div id="recommendationsTVSection" class="favorites-section">
+                <div id="recommendationsTVList" class="content-grid"></div>
+                <p id="noRecommendationsTV" class="no-data" style="display:none;">
+                    Henüz size özel dizi önerisi bulunmuyor.
+                </p>
+            </div>
+            
+            <!-- Önerilen Kitaplar Bölümü -->
+            <div id="recommendationsBooksSection" class="favorites-section">
+                <div id="recommendationsBooksList" class="content-grid"></div>
+                <p id="noRecommendationsBooks" class="no-data" style="display:none;">
+                    Henüz size özel kitap önerisi bulunmuyor.
+                </p>
+            </div>
+            
+            <!-- Genel boş durum mesajı -->
+            <p id="noRecommendations" class="no-data">Henüz size özel öneri bulunmuyor. Model hazır olduğunda öneriler burada görünecek.</p>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profilePage" class="page" style="display:none;">
+            <div class="profile-header">
+                <h2>Profilim</h2>
+                <p class="profile-subtitle">Hesap bilgilerinizi görüntüleyin ve güncelleyin</p>
+            </div>
+            
+            <div class="profile-container">
+                <div class="profile-card">
+                    <div class="profile-section">
+                        <h3 class="profile-section-title">Hesap Bilgileri</h3>
+                        <p class="profile-section-desc">Bu bilgiler değiştirilemez</p>
+                    </div>
+                    
+                    <form id="profileForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Kullanıcı Adı</label>
+                                <input type="text" id="profileUsername" readonly class="readonly-input">
+                            </div>
+                            <div class="form-group">
+                                <label>E-posta</label>
+                                <input type="email" id="profileEmail" readonly class="readonly-input">
+                            </div>
+                        </div>
+
+                        <div class="profile-divider"></div>
+
+                        <div class="profile-section">
+                            <h3 class="profile-section-title">Kişisel Bilgiler</h3>
+                            <p class="profile-section-desc">Profil bilgilerinizi güncelleyin</p>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Ad</label>
+                                <input type="text" id="profileFirstName" placeholder="Adınızı girin">
+                            </div>
+                            <div class="form-group">
+                                <label>Soyad</label>
+                                <input type="text" id="profileLastName" placeholder="Soyadınızı girin">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Telefon</label>
+                                <input type="tel" id="profilePhone" placeholder="Telefon numaranız" maxlength="11">
+                            </div>
+                            <div class="form-group">
+                                <label>Doğum Tarihi</label>
+                                <input type="date" id="profileBirthDate">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Cinsiyet</label>
+                                <select id="profileGender">
+                                    <option value="">Seçim Yapın</option>
+                                    <option value="M">Erkek</option>
+                                    <option value="F">Kadın</option>
+                                    <option value="O">Diğer</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Ülke</label>
+                                <select id="profileCountry">
+                                    <option value="">Ülke Seçin</option>
+                                    <option value="Türkiye">Türkiye</option>
+                                    <option value="ABD">ABD</option>
+                                    <option value="Almanya">Almanya</option>
+                                    <option value="Fransa">Fransa</option>
+                                    <option value="İngiltere">İngiltere</option>
+                                    <option value="İtalya">İtalya</option>
+                                    <option value="İspanya">İspanya</option>
+                                    <option value="Hollanda">Hollanda</option>
+                                    <option value="Belçika">Belçika</option>
+                                    <option value="İsviçre">İsviçre</option>
+                                    <option value="Avusturya">Avusturya</option>
+                                    <option value="İsveç">İsveç</option>
+                                    <option value="Norveç">Norveç</option>
+                                    <option value="Danimarka">Danimarka</option>
+                                    <option value="Finlandiya">Finlandiya</option>
+                                    <option value="Polonya">Polonya</option>
+                                    <option value="Yunanistan">Yunanistan</option>
+                                    <option value="Portekiz">Portekiz</option>
+                                    <option value="Rusya">Rusya</option>
+                                    <option value="Japonya">Japonya</option>
+                                    <option value="Güney Kore">Güney Kore</option>
+                                    <option value="Çin">Çin</option>
+                                    <option value="Hindistan">Hindistan</option>
+                                    <option value="Brezilya">Brezilya</option>
+                                    <option value="Arjantin">Arjantin</option>
+                                    <option value="Meksika">Meksika</option>
+                                    <option value="Kanada">Kanada</option>
+                                    <option value="Avustralya">Avustralya</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="profile-form-actions">
+                            <button type="submit" class="btn-primary btn-profile-save">
+                                <span>💾</span> Değişiklikleri Kaydet
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <!-- Puanlarım ve Yorumlarım Butonu -->
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border-color);">
+                        <button type="button" class="btn-secondary btn-my-reviews" onclick="showMyReviews()">
+                            <span>📝</span> Puanlarım ve Yorumlarım
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Puanlarım ve Yorumlarım Bölümü -->
+                <div id="myReviewsSection" class="profile-card" style="display:none; margin-top: 30px;">
+                    <div class="profile-section" style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h3 class="profile-section-title">📝 Puanlarım ve Yorumlarım</h3>
+                            <p class="profile-section-desc">Verdiğiniz puanlar ve yazdığınız yorumlar</p>
+                        </div>
+                        <button type="button" class="btn-close-reviews" onclick="hideMyReviews()" title="Kapat">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div id="myReviewsList" class="my-reviews-list">
+                        <!-- JavaScript ile doldurulacak -->
+                    </div>
+                    
+                    <p id="noMyReviews" class="no-data" style="display:none;">
+                        Henüz puan verdiğiniz veya yorum yaptığınız içerik bulunmuyor.
+                    </p>
+                </div>
+
+                <!-- Arkadaşlık Bölümü -->
+                <div class="profile-card" style="margin-top: 30px;">
+                    <div class="profile-section">
+                        <h3 class="profile-section-title">👥 Arkadaşlarım</h3>
+                        <p class="profile-section-desc">Arkadaşlarınızı yönetin ve yeni arkadaşlar ekleyin</p>
+                    </div>
+
+                    <!-- Kullanıcı Arama -->
+                    <div class="friends-search-section">
+                        <div class="friends-search-wrapper">
+                            <input 
+                                type="text" 
+                                id="userSearchInput" 
+                                class="friends-search-input" 
+                                placeholder="Kullanıcı adı veya isim ara..."
+                                autocomplete="off"
+                            >
+                            <button type="button" id="userSearchButton" class="friends-search-button">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <path d="m21 21-4.35-4.35"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <div id="userSearchResults" class="user-search-results"></div>
+                    </div>
+
+                    <!-- Gelen İstekler -->
+                    <div class="friends-requests-section">
+                        <h4 class="friends-subsection-title">📬 Gelen Arkadaşlık İstekleri</h4>
+                        <div id="friendRequestsList" class="friends-list"></div>
+                        <p id="noFriendRequests" class="no-data" style="display:none;">
+                            Henüz gelen arkadaşlık isteğiniz yok.
+                        </p>
+                    </div>
+
+                    <!-- Arkadaş Listesi -->
+                    <div class="friends-list-section">
+                        <h4 class="friends-subsection-title">✅ Arkadaşlarım</h4>
+                        <div id="friendsList" class="friends-list"></div>
+                        <p id="noFriends" class="no-data" style="display:none;">
+                            Henüz arkadaşınız yok. Yukarıdan kullanıcı arayarak arkadaş ekleyebilirsiniz.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detail Page (SPA içi tam sayfa detay) -->
+        <div id="detailPage" class="page" style="display:none;">
+            <!-- JS burayı dolduracak -->
+        </div>
+
+
+      
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script src="api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/modules/search.js"></script>
+    <script src="js/modules/movies.js"></script>
+    <script src="js/modules/books.js"></script>
+    <script src="js/modules/display.js"></script>
+    <script src="js/modules/reviews.js"></script>
+    <script src="js/modules/detail.js"></script>
+    <script src="js/modules/cast.js"></script>
+    <script src="js/modules/authors.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/recommendations.js"></script>
+    <script src="js/friends.js"></script>
+    <script src="js/ui.js"></script>
+</body>
+</html>

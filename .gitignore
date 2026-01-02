@@ -1,0 +1,111 @@
+# ============================================
+# Ana Dizin - Genel .gitignore
+# ============================================
+# Bu dosya tüm projeler için ortak ignore kurallarını içerir
+# Her alt proje kendi .gitignore dosyasına sahiptir
+
+# ============================================
+# IDE / Editor Dosyaları
+# ============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
+
+# ============================================
+# İşletim Sistemi Dosyaları
+# ============================================
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# ============================================
+# Genel Log Dosyaları
+# ============================================
+*.log
+*.log.*
+logs/
+*.log.*
+
+# ============================================
+# Geçici Dosyalar
+# ============================================
+*.tmp
+*.temp
+*.cache
+.cache/
+.temp/
+*.bak
+*.backup
+*.old
+*.orig
+*.rej
+*.swp
+*.swo
+
+# ============================================
+# Arşiv Dosyaları
+# ============================================
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+*.gz
+
+# ============================================
+# Genel Ortam Değişkenleri
+# ============================================
+.env
+.env.*
+!.env.example
+!.env.template
+
+# ============================================
+# Genel Test Coverage
+# ============================================
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.pytest_cache/
+.hypothesis/
+
+# ============================================
+# Genel Build/Dist
+# ============================================
+dist/
+build/
+*.egg-info/
+

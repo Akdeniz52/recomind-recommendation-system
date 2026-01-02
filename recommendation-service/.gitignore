@@ -1,0 +1,206 @@
+# ============================================
+# Recommendation Service - FastAPI/Python .gitignore
+# ============================================
+
+# ============================================
+# Python
+# ============================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.pyc
+*.pyo
+*.pyd
+*.py[cod]
+*.egg-info/
+*.egg
+
+# ============================================
+# Virtual Environment
+# ============================================
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+virtualenv/
+
+# ============================================
+# FastAPI / Uvicorn
+# ============================================
+*.log
+*.log.*
+uvicorn.log
+.pytest_cache/
+
+# ============================================
+# Environment Variables
+# ============================================
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.test
+.env.*.local
+
+# ============================================
+# Database
+# ============================================
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# ============================================
+# Build / Distribution
+# ============================================
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ============================================
+# Testing & Coverage
+# ============================================
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+test-results/
+.coverage_html/
+.pytest_cache/
+*.pytest_cache/
+
+# ============================================
+# Jupyter Notebook
+# ============================================
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ============================================
+# Type Checkers
+# ============================================
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# Pytype
+.pytype/
+
+# ============================================
+# pyenv
+# ============================================
+# Not: .python-version COMMIT EDİLMELİ (tüm geliştiricilerin aynı Python versiyonunu kullanması için)
+# .python-version
+
+# ============================================
+# Backup Files
+# ============================================
+*.backup
+*.bak
+*.old
+*.orig
+*.rej
+*.swp
+*.swo
+*~
+
+# ============================================
+# Secrets and Sensitive Data
+# ============================================
+secrets.json
+config.json
+*.pem
+*.key
+*.crt
+*.cert
+credentials.json
+service-account.json
+database.ini
+db_config.json
+
+# ============================================
+# Machine Learning Models (opsiyonel - eğer model dosyalarını commit etmek istiyorsanız bu satırı silin)
+# ============================================
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.hdf5
+*.model
+models/*.pkl
+models/*.pickle
+models/*.joblib
+models/*.h5
+models/*.hdf5
+models/*.model
+saved_models/
+checkpoints/
+
+# ============================================
+# Data Files (opsiyonel - eğer data dosyalarını commit etmek istiyorsanız bu satırı silin)
+# ============================================
+*.csv
+*.tsv
+*.parquet
+*.feather
+data/
+datasets/
+raw_data/
+processed_data/
+
+# ============================================
+# Logs
+# ============================================
+logs/
+*.log
+*.log.*
+app.log
+error.log
+access.log
+
+# ============================================
+# Temporary Files
+# ============================================
+*.tmp
+*.temp
+.temp/
+.tmp/
+*.cache
+
+# ============================================
+# Local Development
+# ============================================
+local_settings.py
+local_config.py
+settings_local.py
+config_local.json
+

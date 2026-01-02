@@ -1,0 +1,107 @@
+# ============================================
+# Frontend Web - JavaScript/HTML/CSS .gitignore
+# ============================================
+
+# ============================================
+# Logs
+# ============================================
+*.log
+*.log.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+pnpm-debug.log*
+
+# ============================================
+# Environment Variables
+# ============================================
+.env
+.env.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
+.env.*.local
+
+# ============================================
+# Package Manager
+# ============================================
+node_modules/
+# Not: Lock dosyaları (package-lock.json, yarn.lock, pnpm-lock.yaml) COMMIT EDİLMELİ
+# Tüm geliştiricilerin aynı paket versiyonlarını kullanması için önemlidir
+.npm
+.yarn/
+.pnp/
+.pnp.js
+
+# ============================================
+# Build / Distribution
+# ============================================
+dist/
+build/
+out/
+.next/
+.nuxt/
+.cache/
+.parcel-cache/
+.vite/
+*.min.js
+*.min.css
+*.bundle.js
+*.bundle.css
+
+# ============================================
+# Testing
+# ============================================
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+.jest/
+*.spec.js.snap
+
+# ============================================
+# Temporary Files
+# ============================================
+*.tmp
+*.temp
+.temp/
+.tmp/
+*.swp
+*.swo
+*~
+
+# ============================================
+# Backup Files
+# ============================================
+*.backup
+*.bak
+*.old
+*.orig
+app.js.backup
+*.backup.*
+
+# ============================================
+# Source Maps (opsiyonel - eğer source map'leri commit etmek istiyorsanız bu satırı silin)
+# ============================================
+*.map
+*.map.js
+*.map.css
+
+# ============================================
+# Browser Cache
+# ============================================
+.cache/
+.parcel-cache/
+
+# ============================================
+# Misc
+# ============================================
+*.zip
+*.tar.gz
+*.rar
+.DS_Store
+
